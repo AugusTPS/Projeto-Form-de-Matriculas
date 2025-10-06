@@ -1,13 +1,12 @@
 #app {
     display: grid;
-    grid-template-columns: 52% 28%;
+    grid-template-columns: 52% 48%;
 
     height: 100vh;
     overflow: hidden;
 }
 
 main {
-    /* background-color: red; */
     overflow: auto;
     padding: 4rem; /*4rem = 64px */
 
