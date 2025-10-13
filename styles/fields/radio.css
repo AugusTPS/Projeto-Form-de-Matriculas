@@ -18,39 +18,81 @@ label + .radio-wrapper {
 
     padding: 2rem .5rem .5rem;
     position: relative;
-
-    & input,
-    & input:hover,
-    & input:focus {
-        all: unset;
-        position: absolute;
-        inset: 0;
-    }
-
-    .radio-image {
-        background-image: url(../../assets/icons/radio-default.svg);
-
-        width: 1.5rem;
-        height: 1.5rem;
-
-        position: absolute;
-        top: .5rem;
-        left: .5rem;
-    }
-
-    &:hover, &:focus-within {
-        border: 1px solid var(--stroke-highlight);
-
-        & .radio-image {
-            background-image: url(../../assets/icons/radio-hover.svg);
-        }
-
-        &:has(:checked) {
-        border: 2px solid var(--stroke-highlight);
-
-        & .radio-image {
-            background-image: url(../../assets/icons/radio-check.svg);
-        }
-        }
-    }
 }
+
+.radio-inner input[type="radio"],
+.radio-inner input[type="radio"]:hover,
+.radio-inner input[type="radio"]:focus {
+    all: unset;
+    position: absolute;
+    inset: 0;
+}
+
+.radio-inner .radio-image {
+    background-image: url(../../assets/icons/radio-default.svg);
+
+    width: 1.5rem;
+    height: 1.5rem;
+
+    position: absolute;
+    top: .5rem;
+    left: .5rem;
+}
+
+.radio-inner:hover, .radio-inner:focus-within {
+    border: 1px solid var(--stroke-highlight);
+}
+
+.radio-inner:hover .radio-image, .radio-inner:focus-within .radio-image {
+    background-image: url(../../assets/icons/radio-hover.svg);
+}
+
+.radio-inner:has(input[type="radio"]:checked) {
+    border: 2px solid var(--stroke-highlight);
+}
+
+.radio-inner:has(input[type="radio"]:checked) .radio-image {
+    background-image: url(../../assets/icons/radio-check.svg);
+}
+
+.checkbox-wrapper-sport {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 1rem;
+}
+
+.checkbox-wrapper-sport .radio-inner {
+    border: 1px solid var(--stroke-default);
+    border-radius: .5rem;
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    padding: 2rem .5rem .5rem;
+    position: relative;
+}
+
+.checkbox-wrapper-sport .radio-inner input[type="checkbox"] {
+    all: unset;
+    position: absolute;
+    inset: 0;
+}
+
+.checkbox-wrapper-sport .radio-inner:hover,
+.checkbox-wrapper-sport .radio-inner:focus-within {
+    border: 1px solid var(--stroke-highlight);
+}
+
+.checkbox-wrapper-sport .radio-inner:hover .radio-image,
+.checkbox-wrapper-sport .radio-inner:focus-within .radio-image {
+    background-image: url(../../assets/icons/radio-hover.svg);
+}
+
+.checkbox-wrapper-sport .radio-inner:has(input[type="checkbox"]:checked) {
+    border: 2px solid var(--stroke-highlight);
+}
+
+.checkbox-wrapper-sport .radio-inner:has(input[type="checkbox"]:checked) .radio-image {
+    background-image: url(../../assets/icons/radio-check.svg);
+}
+
+

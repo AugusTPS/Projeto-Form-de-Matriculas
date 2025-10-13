@@ -22,23 +22,23 @@
                 <h1>Formulário de matrícula</h1>
                 <p>Preencha os dados abaixo para matricular seu filho na escola de educação infantil Estrelas do Amanhã.</p>
 
-                <form>
+                <form action="processa_matricula.php" method="POST">
                     <fieldset class="child-info">
                         <legend>Informações da Criança</legend>
 
                         <div class="input-wrapper">
                             <label for="fullname">Nome completo</label>
-                            <input id="fullname" type="text" name="nome" placeholder="Qual o nome da criança?">
+                            <input id="fullname" type="text" name="nome" placeholder="Qual o nome da criança?" required>
                         </div>
 
                         <div class="input-wrapper">
                             <label for="birth">Data de nascimento</label>
-                            <input id="birth" type="date" name="date_nasc" lang="pt-br">
+                            <input id="birth" type="date" name="date_nasc" lang="pt-br" required>
                         </div>
 
                         <div class="select-wrapper">
                             <label for="gender">Sexo</label>
-                            <select id="gender" name="sexo">
+                            <select id="gender" name="sexo" required>
                                 <option value="M">Masculino</option>
                                 <option value="F">Feminino</option>
                                 <option value="O">Prefiro não responder</option>
@@ -47,8 +47,7 @@
 
                         <div class="textarea-wrapper">
                             <label for="medical-info">Informações médicas</label>
-                            <textarea id="medical-info" name="info_medicas" cols="30" rows="5" placeholder="A criança possui alguma condição médica que a escola deva estar ciente? (Se sim, especifique)">
-                            </textarea>
+                            <textarea id="medical-info" name="info_medicas" cols="30" rows="5" placeholder="A criança possui alguma condição médica que a escola deva estar ciente? (Se sim, especifique)"></textarea>
                         </div>
 
                         <div class="droparea-wrapper">
@@ -67,30 +66,33 @@
 
                         <div class="input-wrapper flex-2">
                             <label for="cep">CEP</label>
-                            <input id="cep" type="text" name="cep" placeholder="99999-999">
+                            <input id="cep" type="text" name="cep" placeholder="99999-999" required>
                         </div>
                         
                         <div class="flex">
                             <div class="input-wrapper flex-1">
                                 <label for="street">Rua</label>
-                                <input id="street" type="text" name="rua" value="Rua das Flores" disabled>
+                                <!-- CORRIGIDO: Removido 'disabled' -->
+                                <input id="street" type="text" name="rua" value="" required>
                             </div>
 
                             <div class="input-wrapper flex-1">
                                 <label for="number">Número</label>
-                                <input id="number" type="number" name="number">
+                                <input id="number" type="number" name="number" required>
                             </div>
                         </div>
 
                         <div class="flex">
                             <div class="input-wrapper flex-1">
                                 <label for="city">Cidade</label>
-                                <input id="city" type="text" name="cidade" value="São Paulo" disabled>
+                                <!-- CORRIGIDO: Removido 'disabled' -->
+                                <input id="city" type="text" name="cidade" value="" required>
                             </div>
 
                             <div class="input-wrapper flex-1">
                                 <label for="state">Estado</label>
-                                <input id="state" type="text" name="estado" value="SP" disabled>
+                                <!-- CORRIGIDO: Removido 'disabled' -->
+                                <input id="state" type="text" name="estado" value="" required>
                             </div>
                         </div>
                     </fieldset>
@@ -100,7 +102,7 @@
 
                         <div class="input-wrapper">
                             <label for="guardian">Nome do Responsável</label>
-                            <input id="guardian" type="text" name="guardian">
+                            <input id="guardian" type="text" name="guardian" required>
                             <small>Principal responsável legal e contato de emergência</small>
                         </div>
 
@@ -123,14 +125,14 @@
                     <fieldset class="enroll-options">
                         <legend>Opções de matrícula</legend>
 
-                        <div class="input-wrapper">    
+                        <div class="input-wrapper">
                             <label for="plan">Selecione o turno de estudo</label>
 
                             <div class="radio-wrapper">
 
                                 <div class="radio-inner">
                                     <div class="radio-image"></div>
-                                    <input id="morning" type="radio" name="study-shift" value="morning">
+                                    <input id="morning" type="radio" name="study-shift" value="morning" required>
                                     <img src="assets/icons/sun-cloud-02.svg" alt="Nuvem e Sol">
                                     <label for="morning">Manhã</label>
                                 </div>
@@ -148,54 +150,54 @@
                         <div class="input-wrapper">
                             <label for="plan">Em qual esporte você gostaria de inscrever seu filho?</label>
 
-                            <div class="radio-wrapper">
+                            <div class="checkbox-wrapper-sport">
                                 <div class="radio-inner">
-                                        <div class="radio-image"></div>
-                                        <input id="football" type="radio" name="sports" value="football">
-                                        <img src="assets/icons/football.svg" alt="Futebol">
-                                        <label for="football">Futebol</label>
+                                    <div class="radio-image"></div>
+                                    <input id="football" type="checkbox" name="sports[]" value="football">
+                                    <img src="assets/icons/football.svg" alt="Futebol">
+                                    <label for="football">Futebol</label>
                                 </div>
 
                                 <div class="radio-inner">
-                                        <div class="radio-image"></div>
-                                        <input id="basketball" type="radio" name="sports" value="basketball">
-                                        <img src="assets/icons/basketball-02.svg" alt="Basquete">
-                                        <label for="basketball">Basquete</label>
+                                    <div class="radio-image"></div>
+                                    <input id="basketball" type="checkbox" name="sports[]" value="basketball">
+                                    <img src="assets/icons/basketball-02.svg" alt="Basquete">
+                                    <label for="basketball">Basquete</label>
                                 </div>
 
                                 <div class="radio-inner">
-                                        <div class="radio-image"></div>
-                                        <input id="swimming" type="radio" name="sports" value="swimming">
-                                        <img src="assets/icons/swimming.svg" alt="Natação">
-                                        <label for="swimming">Natação</label>
+                                    <div class="radio-image"></div>
+                                    <input id="swimming" type="checkbox" name="sports[]" value="swimming">
+                                    <img src="assets/icons/swimming.svg" alt="Natação">
+                                    <label for="swimming">Natação</label>
                                 </div>
 
                                 <div class="radio-inner">
-                                        <div class="radio-image"></div>
-                                        <input id="yoga" type="radio" name="sports" value="yoga">
-                                        <img src="assets/icons/yoga-02.svg" alt="Yoga">
-                                        <label for="yoga">Yoga</label>
+                                    <div class="radio-image"></div>
+                                    <input id="yoga" type="checkbox" name="sports[]" value="yoga">
+                                    <img src="assets/icons/yoga-02.svg" alt="Yoga">
+                                    <label for="yoga">Yoga</label>
                                 </div>
 
                                 <div class="radio-inner">
-                                        <div class="radio-image"></div>
-                                        <input id="volleyball" type="radio" name="sports" value="volleyball">
-                                        <img src="assets/icons/volleyball.svg" alt="Voleibol">
-                                        <label for="volleyball">Voleibol</label>
+                                    <div class="radio-image"></div>
+                                    <input id="volleyball" type="checkbox" name="sports[]" value="volleyball">
+                                    <img src="assets/icons/volleyball.svg" alt="Voleibol">
+                                    <label for="volleyball">Voleibol</label>
                                 </div>
 
                                 <div class="radio-inner">
-                                        <div class="radio-image"></div>
-                                        <input id="boxing" type="radio" name="sports" value="boxing">
-                                        <img src="assets/icons/boxing-glove-01.svg" alt="Box">
-                                        <label for="boxing">Box</label>
+                                    <div class="radio-image"></div>
+                                    <input id="boxing" type="checkbox" name="sports[]" value="boxing">
+                                    <img src="assets/icons/boxing-glove-01.svg" alt="Box">
+                                    <label for="boxing">Box</label>
                                 </div>
                             </div>
                         </div>
 
                         <div class="terms-wrapper input-wrapper checkbox-wrapper">
                             <div class="checkbox-image"></div>
-                            <input id="terms" type="checkbox" name="terms">
+                            <input id="terms" type="checkbox" name="terms" required>
                             <label for="terms">
                                 Declaro que li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a> da escola Estrela do Amanhã.
                             </label>
@@ -205,7 +207,7 @@
 
                     <div class="actions-wrapper">
                         <button type="button" class="btn-secondary">Salvar respostas</button>
-                        <button type="button" class="btn-primary">Fazer Matrícula</button>
+                        <button type="submit" class="btn-primary">Fazer Matrícula</button>
                     </div>
                 </form>
 
